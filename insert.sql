@@ -1,0 +1,51 @@
+CREATE TABLE CURSOS_2 (
+CURSOS_ID INT PRIMIRY KEY,
+NOME_CURSOS VARCHAR (100) NOT NULL
+);
+
+INSERT INTO CURSOS_2 (CURSOS_ID, NOME_CURSO) 
+VALUES 
+(1. 'SQL para análise de dados'),
+(2. 'Python para Automação');
+
+CREATE TABLE TURMAS_02 (
+TURMA_ID INT PRIMIRY KEY,
+NOME_TURMA VARCHAR (100) NOT NULL,
+CURSO_ID_INT, -- Essa coluna vai se conectar com a tabela cursos_02
+
+INSERT INTO TURMAS_02 (TURMA_ID, NOME_TURMA, CURSOS_ID) 
+VALUES
+(101, 'A', 1), --Turma do curso de SQL 
+(102, 'B', 2), --Outra turma do curso de SQL
+(103, 'C', 3), --Turma do curso de Python
+
+CONSTRAINT FK_TURMAS_CURSOS
+FOREIGN KEY (CURSOS_ID) REFERENCES CURSOS_2 (CURSOS_ID)
+
+);
+
+CREATE TABLE ALUNOS_02 (
+ALUNO_ID INT PRIMARY KEY,
+NOME_ALUNO VARCHAR (100) NOT NULL,
+TURMA_ID INT, --Essa coluna vai se conectar com a tabela TURMA_2
+
+INSERT INTO ALUNOS_02 (ALUNO_ID, NOME_ALUNO, TURMA_ID) 
+VALUES 
+(1001, 'Carlos Silva', 101), -- Carlos está na turma A de SQL
+(1002, 'Maria Souza', 102), --Maria está na turma B de SQL
+(1003, 'Pedro Costa', 103), --Pedro está na turma C de SQL
+(1004, 'Ana Clara', 104), -- Ana está na mesma turma que o João
+
+
+CONSTRAINT FK_ALUNOS_TURMAS 
+FOREIGN KEY (TURMA_ID) REFERENCES TURMA_2 (TURMA_ID)
+);
+
+SELECT 
+A.NOME_ALUNO,
+T.NOME_TURMA
+
+FROM 
+ALUNOS_2 AS A
+INNER JOIN 
+TURMA_2 AS T ON A.TURMA_ID = T.TURMA_ID;
